@@ -1,23 +1,23 @@
-import * as React from 'react';
-import Table from '@mui/material/Table';
-import TableBody from '@mui/material/TableBody';
-import TableCell from '@mui/material/TableCell';
-import TableContainer from '@mui/material/TableContainer';
-import TableHead from '@mui/material/TableHead';
-import TableRow from '@mui/material/TableRow';
-import Paper from '@mui/material/Paper';
-import BasicTooltipActions from './componente_Actions';
+import * as React from "react";
+import Table from "@mui/material/Table";
+import TableBody from "@mui/material/TableBody";
+import TableCell from "@mui/material/TableCell";
+import TableContainer from "@mui/material/TableContainer";
+import TableHead from "@mui/material/TableHead";
+import TableRow from "@mui/material/TableRow";
+import Paper from "@mui/material/Paper";
+import BasicTooltipActions from "./componente_Actions";
 
-function createData(name, date, doctor, especialidad, accion) {
-  return { name, date, doctor, especialidad, accion };
+function createData(name, date, doctor, especialidad) {
+  return { name, date, doctor, especialidad };
 }
 
 const rows = [
-  createData('José', '13-04-2026 12:10hrs', 'Hernán', 'Ortodoncia', <BasicTooltipActions />),
-  createData('Pedro', '14-04-2026 10:00hrs', 'Gerardo', 'Maxilofacial', <BasicTooltipActions />),
-  createData('Christian', '15-04-2026 11:30hrs', 'Eduardo', 'Endodoncia', <BasicTooltipActions />),
-  createData('Claudia', '16-04-2026 09:00hrs', 'Hernán', 'Ortodoncia', <BasicTooltipActions />),
-  createData('Diego Go', '17-04-2026 14:30hrs', 'Gerardo', 'Maxilofacial', <BasicTooltipActions />),
+  createData("José", "13-04-2026 12:10hrs", "Hernán", "Ortodoncia"),
+  createData("Pedro", "14-04-2026 10:00hrs", "Gerardo", "Maxilofacial"),
+  createData("Christian", "15-04-2026 11:30hrs", "Eduardo", "Endodoncia"),
+  createData("Claudia", "16-04-2026 09:00hrs", "Hernán", "Ortodoncia"),
+  createData("Diego Go", "17-04-2026 14:30hrs", "Gerardo", "Maxilofacial"),
 ];
 
 export default function BasicTable() {
@@ -37,7 +37,7 @@ export default function BasicTable() {
           {rows.map((row) => (
             <TableRow
               key={row.name}
-              sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
+              sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
             >
               <TableCell component="th" scope="row">
                 {row.name}
@@ -45,7 +45,9 @@ export default function BasicTable() {
               <TableCell align="right">{row.date}</TableCell>
               <TableCell align="right">{row.doctor}</TableCell>
               <TableCell align="right">{row.especialidad}</TableCell>
-              <TableCell align="right">{row.accion}</TableCell>
+              <TableCell align="right">
+                <BasicTooltipActions />
+              </TableCell>
             </TableRow>
           ))}
         </TableBody>

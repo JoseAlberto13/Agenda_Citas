@@ -93,4 +93,16 @@ body {
     display: flex;
     flex-direction: row;
   }
+
+  .create {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 10px;
+    color: black;
+    height: 30px;
+    width: 130px;
+  }
 }
